@@ -12,7 +12,7 @@
 
 **AI-Powered E-Commerce Chatbot**
 
-*Retrieval-Augmented Generation · LLaMA 3.1 · ChromaDB · FastAPI*
+*Retrieval-Augmented Generation · GPT-OSS on Groq · ChromaDB · FastAPI*
 
 <br/>
 
@@ -31,7 +31,7 @@
 
 **SmartShop Assistant** is a production-grade, AI-powered chatbot that transforms static PDF policy documents into an intelligent, queryable knowledge base. Built on a full **Retrieval-Augmented Generation (RAG)** pipeline, it delivers precise, context-grounded answers to customer queries in real time — no hallucinations, no guesswork.
 
-The system ingests business documents, encodes them into semantic vectors, stores them in ChromaDB, and retrieves the most relevant context on demand — feeding it to **LLaMA 3.1 via Groq** for sub-second, grounded responses. Exposed through a clean **FastAPI** REST interface and a polished frontend, it is fully containerized and cloud-deployed.
+The system ingests business documents, encodes them into semantic vectors, stores them in ChromaDB, and retrieves the most relevant context on demand — feeding it to **GPT-OSS 20B via Groq** for sub-second, grounded responses. Exposed through a clean **FastAPI** REST interface and a polished frontend, it is fully containerized and cloud-deployed.
 
 > This is not a toy chatbot. It is a deployable, scalable AI customer support system.
 
@@ -43,7 +43,7 @@ The system ingests business documents, encodes them into semantic vectors, store
 |---|---|---|
 | `PDF` | **Document Ingestion** | Loads and chunks policy documents into semantically meaningful segments |
 | `VEC` | **Semantic Search** | ChromaDB vector store with HuggingFace embeddings for high-accuracy retrieval |
-| `LLM` | **LLaMA 3.1 via Groq** | Sub-second inference with context-grounded, hallucination-resistant responses |
+| `LLM` | **GPT-OSS 20B via Groq** | Sub-second inference with context-grounded, hallucination-resistant responses |
 | `API` | **FastAPI Endpoint** | Production-ready REST API with auto-generated Swagger documentation |
 | `RAG` | **Full RAG Pipeline** | LangChain LCEL chain connecting retrieval → prompting → generation |
 | `CTR` | **Containerized** | Docker-ready deployment for Railway, AWS, GCP, or any cloud platform |
@@ -66,7 +66,7 @@ The system ingests business documents, encodes them into semantic vectors, store
 |---|---|---|
 | 🔗 **Orchestration** | LangChain + LCEL | RAG pipeline construction and chaining |
 | 🗄️ **Vector Store** | ChromaDB | Persistent semantic vector storage |
-| 🧠 **LLM** | Groq → LLaMA 3.1 (70B) | Ultra-fast language model inference |
+| 🧠 **LLM** | Groq → GPT-OSS 20B (set `GROQ_MODEL` to change) | Ultra-fast language model inference |
 | 🔢 **Embeddings** | HuggingFace Sentence Transformers | Text-to-vector encoding |
 | 🚀 **API** | FastAPI + Uvicorn | Production REST endpoint |
 | 🐳 **Containers** | Docker | Environment isolation and portability |
@@ -242,7 +242,7 @@ curl -X POST "https://smartshop-assistant-basic-production.up.railway.app/chat" 
 
 | Variable | Required | Description |
 |---|---|---|
-| `GROQ_API_KEY` | ✅ Yes | Your Groq API key for LLaMA 3.1 inference |
+| `GROQ_API_KEY` | ✅ Yes | Your Groq API key |
 | `CHROMA_PERSIST_DIR` | ❌ Optional | Custom path for ChromaDB persistence (default: `./chroma_db`) |
 | `EMBED_MODEL` | ❌ Optional | HuggingFace embedding model name (default: `all-MiniLM-L6-v2`) |
 | `TOP_K_RESULTS` | ❌ Optional | Number of retrieved chunks per query (default: `4`) |
