@@ -52,7 +52,7 @@ Answer:""",
 )
 
 llm = ChatGroq(
-    model="llama-3.1-8b-instant",
+    model=os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b"),
     api_key =  os.environ.get("GROQ_API_KEY")
 )
 
